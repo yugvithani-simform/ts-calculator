@@ -1,3 +1,4 @@
+import type Stack from "../utils/stack.js";
 import evaluatePostfix from "./evaluatePostfix.js";
 import postfix from "./postfix.js";
 import tokenizer from "./tokenizer.js";
@@ -42,23 +43,23 @@ export default class Calculator {
         this.#hasError = hasError;
     }
 
-    addInput(val){
+    addInput(val: string): void {
         this.#expression += val;
     }
 
-    toggleAngleMode() {
+    toggleAngleMode(): void {
         this.#angleMode = this.#angleMode === "DEG" ? "RAD" : "DEG";
     }
 
     calculate(){
         try {
-            let tokens = tokenizer(this.#expression); // return arr
-            let postfixExp = postfix(tokens); // return stack
+            let tokens: string[] = tokenizer(this.#expression); // return arr
+            let postfixExp: Stack = postfix(tokens); // return stack
             this.#result = evaluatePostfix(postfixExp, this.#angleMode);
             this.#expression = `${this.#result}`;
             this.#hasError = false;
-        } catch (e) {
-            this.#expression = e.message ?? 'Error';
+        } catch (e: Error | unknown) {
+            this.#expression = (e as Error).message ?? 'Error';
             this.#hasError = true;
         }
     }

@@ -1,8 +1,8 @@
 import { showError } from "../utils/showError.js";
 import { constants, operators, functions } from "./operations.js";
 
-export default function tokenizer(exp){
-    const tokens = [];
+export default function tokenizer(exp: string): string[]{
+    const tokens: string[] = [];
     let i = 0, len = exp.length;
     let bracketCount = 0;
     while(i<len){
@@ -13,7 +13,8 @@ export default function tokenizer(exp){
             }
         }
         else if(isConstant(exp[i])){
-            currentInput += constants[exp[i++]].value
+            currentInput += constants[exp[i] as keyof typeof constants].value
+            i++;
         }
         else if(isLetter(exp[i])){
             while(i<len && isLetter(exp[i])){
@@ -29,7 +30,7 @@ export default function tokenizer(exp){
             let isUnary = ((exp[i] === '-' || exp[i] === '+') &&        // check current expression is the unary or not
                 (
                     !tokens.length ||       // in starting       
-                    (lastToken!==')' && isOperator(lastToken)) ||        // lastToken is operator
+                    (lastToken && lastToken!==')' && isOperator(lastToken)) ||        // lastToken is operator
                     (lastToken === '(')     // lastToken is '('
                 )
             );
@@ -70,7 +71,7 @@ export default function tokenizer(exp){
                     ')',
                     '!',
                 ].includes(lastToken)) ||
-                !(isNaN(lastToken)) ||
+                !(isNaN(Number(lastToken))) ||
                 (Object.values(constants).some(x => `${x.value}` === lastToken))
             ) &&
             (
@@ -102,18 +103,18 @@ export default function tokenizer(exp){
     return tokens;
 }
 
-function isDigit(x){
-    return /[0-9.]/.test(x);
+function isDigit(x: string | undefined){
+    return x!== undefined && /[0-9.]/.test(x);
 }
 
-function isConstant(x){
-    return /[πe]/.test(x);
+function isConstant(x: string | undefined){
+    return x!== undefined && /[πe]/.test(x);
 }
 
-function isOperator(x){
-    return /[+\-*/%^()]/.test(x);
+function isOperator(x: string | undefined){
+    return x!== undefined && /[+\-*/%^()]/.test(x);
 }
 
-function isLetter(x){
-    return /[a-zA-Z]/.test(x);
+function isLetter(x: string | undefined){
+    return x!== undefined && /[a-zA-Z]/.test(x);
 }

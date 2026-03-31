@@ -2,23 +2,28 @@ import { showError } from "../utils/showError.js";
 import Stack from "../utils/stack.js";
 import { operators, functions } from "./operations.js";
 
-export default function evaluatePostfix(stack, angleMode){
+export default function evaluatePostfix(stack: Stack, angleMode: string){
     let outputStack = new Stack()
     stack.doReverse();
     while(!stack.isEmpty()){
-        if(!isNaN(stack.peek())){
+        if(!isNaN(Number(stack.peek()))){
             outputStack.push(stack.pop());
         }
         else{
             let op2 = Number(outputStack.pop());
-            let currOperation = operators[stack.peek()] ?? functions[stack.peek()];
+
+            type Operator = typeof operators[keyof typeof operators];
+            type Func = typeof functions[keyof typeof functions];
+            let currOperation: Operator | Func = operators[stack.peek() as keyof typeof operators] ?? functions[stack.peek() as keyof typeof functions];
             stack.pop();
             if(currOperation.arity === 2){
                 let op1 = Number(outputStack.pop());
-                outputStack.push(currOperation.execute(op1, op2));
+                if('execute' in currOperation)
+                    outputStack.push(currOperation.execute(op1, op2));
             }
             else if(currOperation.arity === 1){
-                outputStack.push(currOperation.execute(op2, angleMode));
+                if('execute' in currOperation)
+                    outputStack.push(currOperation.execute(op2, angleMode));
             }
         }
     }
