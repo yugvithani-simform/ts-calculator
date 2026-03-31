@@ -1,40 +1,39 @@
 import { showError } from "./showError.js";
 
 export default class Stack{
-    #arr = [];
+    #arr: string[] = [];
 
-    push(ele){
+    push(ele: string): void{
         this.#arr.push(ele);
     }
 
-    pop(){
+    pop(): string{
         if(this.#arr.length === 0)
             showError('Error')
-        let res = this.#arr.pop();
+        let res = this.#arr.pop() as string;
         return res;
     }
 
-    peek(){
+    peek(): string{
         if(this.#arr.length === 0)
             showError('Error')
-        let res = this.#arr.at(this.#arr.length - 1);
+        let res = this.#arr[this.#arr.length - 1] as string;
         return res;
     }
 
-    toArray(){
+    toArray(): string[]{
         return this.#arr
     }
 
-    isEmpty(){
+    isEmpty(): boolean{
         return !(this.#arr.length)
     }
 
-    doReverse(){
+    doReverse(): void{
         this.#arr.reverse();
-        return;
     }
 
-    clear(){
+    clear(): void{
         this.#arr = [];
     }
 }

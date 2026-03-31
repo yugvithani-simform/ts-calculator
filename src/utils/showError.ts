@@ -1,4 +1,4 @@
-function showError(msg){
+function showError(msg: string): never{
     throw new Error(msg);
 }
 
