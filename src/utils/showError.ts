@@ -1,5 +1,5 @@
-function showError(msg: string): never{
+function showError(msg: string): never {
     throw new Error(msg);
 }
 
-export {showError}
+export { showError };

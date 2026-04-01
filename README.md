@@ -4,6 +4,7 @@
 - It supports standard arithmetic operations along with scientific functions like trigonometry, logarithms, factorial, and more.
 
 ### Basic Operations
+
 - Addition `+`
 - Subtraction `-`
 - Multiplication `*`
@@ -11,6 +12,7 @@
 - Mod `%`
 
 ### Scientific Functions
+
 - sin
 - cos
 - tan
@@ -22,10 +24,12 @@
 - Inverse `1/x`
 
 ### Expression Controls
+
 - DEL → delete last character
 - CE → clear expression
 - Ans → use last answer
 - Allow Brackets
 
 ### Screenshot
+
 ![Calcultor](./images/ss1.png)

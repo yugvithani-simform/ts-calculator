@@ -1,45 +1,45 @@
-import type Stack from "../utils/stack.js";
-import evaluatePostfix from "./evaluatePostfix.js";
-import postfix from "./postfix.js";
-import tokenizer from "./tokenizer.js";
+import type Stack from '../utils/stack.js';
+import evaluatePostfix from './evaluatePostfix.js';
+import postfix from './postfix.js';
+import tokenizer from './tokenizer.js';
 
 export default class Calculator {
     #expression = '0';
     #result = '0';
-    #angleMode = "DEG";
+    #angleMode = 'DEG';
     #hasError = false;
 
     constructor() {}
 
-    get expression(){
+    get expression() {
         return this.#expression;
     }
 
-    set expression(exp){
+    set expression(exp) {
         this.#expression = exp;
     }
 
-    get result(){
+    get result() {
         return this.#result;
     }
 
-    set result(res){
+    set result(res) {
         this.#result = res;
     }
 
-    get angleMode(){
+    get angleMode() {
         return this.#angleMode;
     }
 
-    set angleMode(mode){
-        this.#angleMode = mode; 
+    set angleMode(mode) {
+        this.#angleMode = mode;
     }
 
-    get hasError(){
-        return this.#hasError
+    get hasError() {
+        return this.#hasError;
     }
 
-    set hasError(hasError){
+    set hasError(hasError) {
         this.#hasError = hasError;
     }
 
@@ -48,10 +48,10 @@ export default class Calculator {
     }
 
     toggleAngleMode(): void {
-        this.#angleMode = this.#angleMode === "DEG" ? "RAD" : "DEG";
+        this.#angleMode = this.#angleMode === 'DEG' ? 'RAD' : 'DEG';
     }
 
-    calculate(){
+    calculate() {
         try {
             let tokens: string[] = tokenizer(this.#expression); // return arr
             let postfixExp: Stack = postfix(tokens); // return stack

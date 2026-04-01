@@ -1,31 +1,45 @@
 import Stack from '../utils/stack.js';
 import { operators, functions } from './operations.js';
 
-export default function postfix(tokens: string[]){
+export default function postfix(tokens: string[]) {
     const stack = new Stack();
     const temp: string[] = [];
-    for(let token of tokens){
-        if(!isNaN(Number(token)))
-            stack.push(token);
-        else if(token === '(')
-            temp.push(token);
-        else if(token === ')'){
-            while(temp.length && temp[temp.length-1] !== '(')
+    for (let token of tokens) {
+        if (!isNaN(Number(token))) stack.push(token);
+        else if (token === '(') temp.push(token);
+        else if (token === ')') {
+            while (temp.length && temp[temp.length - 1] !== '(')
                 stack.push(temp.pop()!);
-            temp.pop()
-        }
-        else{
-            let curr = operators[token as keyof typeof operators] ?? functions[token as keyof typeof functions];
-            let top = operators[temp[temp.length-1] as keyof typeof operators] ?? functions[temp[temp.length-1] as keyof typeof functions] ?? {precedence: -1};
-            while(temp.length && top.precedence >= curr.precedence && token!=='^' && token!=='√'){
+            temp.pop();
+        } else {
+            let curr =
+                operators[token as keyof typeof operators] ??
+                functions[token as keyof typeof functions];
+            let top = operators[
+                temp[temp.length - 1] as keyof typeof operators
+            ] ??
+                functions[temp[temp.length - 1] as keyof typeof functions] ?? {
+                    precedence: -1,
+                };
+            while (
+                temp.length &&
+                top.precedence >= curr!.precedence &&
+                token !== '^' &&
+                token !== '√'
+            ) {
                 stack.push(temp.pop()!);
-                top = operators[temp[temp.length-1] as keyof typeof operators] ?? functions[temp[temp.length-1] as keyof typeof functions] ?? {precedence: -1};
+                top = operators[
+                    temp[temp.length - 1] as keyof typeof operators
+                ] ??
+                    functions[
+                        temp[temp.length - 1] as keyof typeof functions
+                    ] ?? { precedence: -1 };
             }
             temp.push(token);
-        }        
+        }
     }
-    while(temp.length){
-        stack.push(temp.pop()!)
+    while (temp.length) {
+        stack.push(temp.pop()!);
     }
     return stack;
 }
