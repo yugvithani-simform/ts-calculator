@@ -1,4 +1,5 @@
 import Calculator from './calculator/calculator.js';
+import { AngleMode } from './utils/AngleMode.js';
 
 const calculator = new Calculator();
 const precision = 3;
@@ -55,10 +56,10 @@ function handleInput(value: string) {
         angleModeBtn.innerHTML =
             calculator.angleMode +
             '<sub>' +
-            (calculator.angleMode === 'DEG' ? '/RAD' : '/DEG') +
+            (calculator.angleMode === AngleMode.deg ? '/RAD' : '/DEG') +
             '</sub>';
         angleModeBtn.dataset.value =
-            calculator.angleMode === 'DEG' ? 'deg' : 'rad';
+            calculator.angleMode === AngleMode.deg ? 'deg' : 'rad';
     } else if (value === 'Ans') {
         if (calculator.expression === '0' || calculator.hasError) {
             updateExpression('');

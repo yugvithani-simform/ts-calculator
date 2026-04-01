@@ -1,3 +1,4 @@
+import { AngleMode } from '../utils/AngleMode.js';
 import { showError } from '../utils/showError.js';
 
 type TypeConstants = {
@@ -69,8 +70,8 @@ const functions: TypeOperatorsFunctions = {
     sin: {
         precedence: 10,
         arity: 1,
-        execute: function (a: number, mode: string = 'DEG') {
-            let angle = mode === 'DEG' ? (a * constants['π']!.value) / 180 : a;
+        execute: function (a: number, mode: string = AngleMode.deg) {
+            let angle = mode === AngleMode.deg ? (a * constants['π']!.value) / 180 : a;
             let sinVal = Math.sin(angle); // in radians
             return sinVal > -1e-7 && sinVal < 1e-7 ? '0' : String(sinVal);
         },
@@ -78,8 +79,8 @@ const functions: TypeOperatorsFunctions = {
     cos: {
         precedence: 10,
         arity: 1,
-        execute: function (a: number, mode: string = 'DEG') {
-            let angle = mode === 'DEG' ? (a * constants['π']!.value) / 180 : a;
+        execute: function (a: number, mode: string = AngleMode.deg) {
+            let angle = mode === AngleMode.deg ? (a * constants['π']!.value) / 180 : a;
             let cosVal = Math.cos(angle); // in radians
             return cosVal > -1e-7 && cosVal < 1e-7 ? '0' : String(cosVal);
         },
@@ -87,8 +88,8 @@ const functions: TypeOperatorsFunctions = {
     tan: {
         precedence: 10,
         arity: 1,
-        execute: function (a: number, mode: string = 'DEG') {
-            let angle = mode === 'DEG' ? (a * constants['π']!.value) / 180 : a;
+        execute: function (a: number, mode: string = AngleMode.deg) {
+            let angle = mode === AngleMode.deg ? (a * constants['π']!.value) / 180 : a;
             let cosVal = Math.cos(angle);
             if (cosVal > -1e-7 && cosVal < 1e-7)
                 showError('tan value goes infinte');

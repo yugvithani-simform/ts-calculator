@@ -1,3 +1,4 @@
+import { AngleMode } from '../utils/AngleMode.js';
 import type Stack from '../utils/stack.js';
 import evaluatePostfix from './evaluatePostfix.js';
 import postfix from './postfix.js';
@@ -6,7 +7,7 @@ import tokenizer from './tokenizer.js';
 export default class Calculator {
     #expression = '0';
     #result = '0';
-    #angleMode = 'DEG';
+    #angleMode = AngleMode.deg;
     #hasError = false;
 
     constructor() {}
@@ -48,7 +49,7 @@ export default class Calculator {
     }
 
     toggleAngleMode(): void {
-        this.#angleMode = this.#angleMode === 'DEG' ? 'RAD' : 'DEG';
+        this.#angleMode = this.#angleMode === AngleMode.deg ? AngleMode.rad : AngleMode.deg;
     }
 
     calculate() {
@@ -64,3 +65,4 @@ export default class Calculator {
         }
     }
 }
+
